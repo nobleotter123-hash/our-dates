@@ -1,7 +1,7 @@
 "use strict";
 const $=id=>document.getElementById(id),sb=supabase.createClient(APP_CONFIG.url,APP_CONFIG.key),BUCKET="date-photos";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let me=null,members=[],dates=[],photos=[],urls={},urlsAt=0,tab="want",open_=null,edit=null,mode="want",rating=0,files=[],channel=null,busy=false,loadSeq=0;
+let me=null,subtitle="",members=[],dates=[],photos=[],urls={},urlsAt=0,tab="want",open_=null,edit=null,mode="want",rating=0,files=[],channel=null,busy=false,loadSeq=0;
 const PIN='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>';
 
 let toastT;function toast(m){const t=$("toast");if(t.matches(":popover-open"))t.hidePopover();t.textContent=m;t.showPopover();clearTimeout(toastT);toastT=setTimeout(()=>t.hidePopover(),3500)}
@@ -19,10 +19,10 @@ const placeText=p=>link(p)?(p.replace(/https:\/\/\S+/,"").trim()||"Saved map lin
 
 async function load(){
   const seq=++loadSeq;
-  const [m,d,p]=await Promise.all([sb.from("members").select("*").order("name",{ascending:false}),sb.from("dates").select("*").order("created_at",{ascending:false}),sb.from("photos").select("*").order("created_at")]);
+  const [m,d,p,st]=await Promise.all([sb.from("members").select("*").order("name",{ascending:false}),sb.from("dates").select("*").order("created_at",{ascending:false}),sb.from("photos").select("*").order("created_at"),sb.from("app_settings").select("subtitle")]);
   const bad=m.error||d.error||p.error;if(bad)throw bad;
   if(seq!==loadSeq)return;
-  members=m.data;dates=d.data;photos=p.data;
+  if(!st.error)subtitle=st.data[0]?.subtitle||"";members=m.data;dates=d.data;photos=p.data;
   if(Date.now()-urlsAt>45*60e3){urls={};urlsAt=Date.now()}
   const need=photos.map(x=>x.path).filter(x=>!urls[x]);
   for(let i=0;i<need.length;i+=100){const r=await sb.storage.from(BUCKET).createSignedUrls(need.slice(i,i+100),3600);if(r.data)r.data.forEach(x=>{if(x.signedUrl)urls[x.path]=x.signedUrl})}
@@ -32,7 +32,7 @@ const refresh=()=>load().catch(e=>toast(nice(e)));
 let rt;const soon=()=>{clearTimeout(rt);rt=setTimeout(()=>{if(me)refresh()},400)};
 
 function render(){
-  $("who").textContent=members.length?members.map(m=>m.name).join(" & "):"Our Dates";
+  $("names").textContent=subtitle;$("names").hidden=!subtitle;
   document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.t===tab));
   const v=$("view"),list=dates.filter(d=>d.status===tab);
   $("bar").hidden=!who(me);$("rand").hidden=tab!=="want"||!list.length;
@@ -163,7 +163,7 @@ function session(s){
   const id=s?.user?.id||null;$("boot").hidden=true;$("login").hidden=!!id;$("app").hidden=!id;
   if(id===me)return;me=id;loadSeq++;
   if(channel){sb.removeChannel(channel);channel=null}
-  members=[];dates=[];photos=[];urls={};urlsAt=0;$("bar").hidden=true;
+  subtitle="";$("names").hidden=true;members=[];dates=[];photos=[];urls={};urlsAt=0;$("bar").hidden=true;
   document.querySelectorAll("dialog[open]").forEach(d=>d.close());
   if(!id){$("view").innerHTML="";return}
   $("view").innerHTML='<p class="empty">Loading…</p>';

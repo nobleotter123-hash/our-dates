@@ -5,14 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Our Dates">
+<meta name="apple-mobile-web-app-title" content="Date">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#CFE6F5">
-<title>Our Dates</title>
+<title>Date</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
 <style>
 :root{color-scheme:light;--bg:#CFE6F5;--card:#fff;--ink:#17364F;--mute:#47657D;--line:#C3DAE9;--seg:#B5D7EC;--red:#8FC7EC;--redtx:#1F6699;--on:#123049;--grn:#1F5C8C;--tape:repeating-linear-gradient(45deg,#8FC7ECd9 0 6px,#BFE0F4d9 6px 12px)}
 @font-face{font-family:Caveat;src:url(caveat.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Script;src:url(script.woff2) format("woff2");font-weight:600;font-display:swap}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;overflow-x:clip}
@@ -86,7 +87,7 @@ body{min-height:100dvh;background:linear-gradient(#ffffff73 1px,transparent 1px)
 .av.c1,.av.c1:not(.cx){background:#F7C6D4;color:#6B1F38}
 .tape{position:relative}
 .tape::before,.pol::before,.list::before,.sheet::before,#login::before{content:"";position:absolute;z-index:1;width:92px;height:25px;top:-13px;left:50%;margin-left:-46px;transform:rotate(-3deg);background:var(--tape);clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0);pointer-events:none}
-#app>.top{padding-top:4px}#who{padding-left:4px}
+#app>.top{padding-top:4px}#who{padding-left:4px;flex:1}#who h1{font-size:50px;line-height:.95}#names{font:600 27px/1.25 Script,cursive;color:var(--redtx);overflow-wrap:anywhere}
 #who::after{content:"";display:block;height:9px;max-width:230px;margin-top:1px;background:no-repeat left/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
 .seg button[aria-pressed=true]{box-shadow:0 1px 3px rgb(20 60 95/.2)}
 #view{padding-top:8px}
@@ -117,20 +118,20 @@ input::file-selector-button{font:inherit;font-weight:600;color:var(--on);backgro
 #login input{background:#F4FAFE}
 #login .main{display:block;width:auto;min-height:46px;padding:0 34px;margin:4px auto 0}
 .row,.acts button,.bar button{white-space:normal}
-@media(max-width:350px){.wrap{padding-left:12px;padding-right:12px}.list{padding-left:44px}.alt{padding:0 10px}h1{font-size:36px}.cap{font-size:24px}}
+@media(max-width:350px){.wrap{padding-left:12px;padding-right:12px}.list{padding-left:44px}.alt{padding:0 10px}#who h1{font-size:44px}#names{font-size:24px}.cap{font-size:24px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <p id="boot" class="empty">Loading…</p>
   <form id="login" hidden>
-    <h1>Our Dates</h1><p>Sign in with the login made for you.</p>
+    <h1>Date</h1><p>Sign in with the login made for you.</p>
     <div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="username" autocapitalize="none" required></div>
     <div class="f"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
     <p class="err" id="lerr" role="alert"></p><button class="main">Sign in</button>
   </form>
   <main id="app" hidden>
-    <div class="top"><h1 id="who">Our Dates</h1><button class="icon" id="out" aria-label="Sign out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h11M18 9l3 3-3 3"/></svg></button></div>
+    <div class="top"><div id="who"><h1>Date</h1><p id="names" hidden></p></div><button class="icon" id="out" aria-label="Sign out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h11M18 9l3 3-3 3"/></svg></button></div>
     <div class="seg" id="tabs"><button data-t="want" aria-pressed="true">Want to go</button><button data-t="done" aria-pressed="false">Been on</button></div>
     <div id="view"></div>
   </main>
