@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Our Dates">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F8F2E7" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#241A16" media="(prefers-color-scheme:dark)">
+<title>Our Dates</title>
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F8F2E7,#241A16);--card:light-dark(#FFFDF8,#33261F);--ink:light-dark(#3B2720,#F6EADB);--mute:light-dark(#7A5A48,#C6A994);--line:light-dark(#E6D9C3,#4C3A30);--seg:light-dark(#EADFCB,#3D2D25);--red:light-dark(#A83A2C,#C24B3A);--redtx:light-dark(#A83A2C,#F0907F);--on:#FFF6E9;--grn:#44603F}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:33px}h2{font-size:27px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 16px;border-radius:12px;touch-action:manipulation}
+button:disabled{opacity:.55}
+:focus-visible{outline:3px solid var(--redtx);outline-offset:2px}
+p{margin:0}
+.wrap{max-width:620px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) 16px calc(110px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:8px}.top h1{flex:1}
+.icon{width:44px;padding:0;display:grid;place-items:center;flex:none;color:var(--mute)}
+.seg{display:flex;background:var(--seg);border-radius:12px;padding:3px;margin:14px 0 20px}
+.seg button{flex:1;border-radius:9px;color:var(--mute);padding:0 6px}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600}
+.list{background:var(--card);border-radius:16px;padding:0 14px;list-style:none;margin:0}
+.list li+li{border-top:1px solid var(--line)}
+.row{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:13px 0;border-radius:0}
+.row svg{color:var(--redtx);flex:none}.row>span:nth-child(2){flex:1}
+.row b{font-weight:500;display:block;overflow-wrap:anywhere}
+.sub{font-size:15px;color:var(--mute);overflow-wrap:anywhere}
+.one{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.av{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;flex:none;background:var(--grn);color:#F4F7EE}
+.av.c1{background:var(--red);color:var(--on)}.av.cx{background:var(--seg);color:var(--mute)}
+.bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.bar>div,.acts{display:flex;gap:10px;max-width:588px;margin:0 auto}
+.main{background:var(--red);color:var(--on);font-weight:600;min-height:50px;flex:1}
+.alt{color:var(--ink);border:1px solid var(--line);background:var(--card);font-weight:500;min-height:50px}
+.mon{font-size:18px;font-weight:600;margin:26px 0 14px;font-family:inherit}.mon:first-child{margin-top:0}
+.pols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:0 4px;align-items:start}
+.pol{background:var(--card);border:1px solid var(--line);padding:9px 9px 12px;border-radius:3px;text-align:left;display:block;width:100%;box-shadow:0 2px 5px rgb(60 30 10/.10)}
+.pol:nth-child(odd){transform:rotate(-1.3deg)}.pol:nth-child(even){transform:rotate(1.4deg)}
+.pol.big{grid-column:1/-1;transform:rotate(-.8deg)}
+.pic{display:grid;place-items:center;aspect-ratio:1/.86;background:var(--seg);color:var(--mute);overflow:hidden}
+.pol.big .pic{aspect-ratio:16/10}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pol.nopic .cap{margin-top:2px}
+.cap{font:600 26px/1.05 Caveat,cursive;margin:10px 0 4px;overflow-wrap:anywhere;display:block}
+.meta{display:flex;align-items:center;gap:8px}.meta .sub{flex:1;font-size:14px}
+.hearts{color:var(--redtx);letter-spacing:1px}
+.empty{text-align:center;padding:48px 16px;color:var(--mute)}.empty h2{color:var(--ink);margin-bottom:8px}
+dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:620px;max-height:92dvh;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:auto;overscroll-behavior:contain}
+dialog::backdrop{background:rgb(30 15 8/.5)}
+.sheet{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet>.top{margin-bottom:14px}
+label,legend{display:block;font-size:15px;font-weight:600;margin:0 0 6px;padding:0}
+fieldset{border:0;margin:0;padding:0}.f{margin-bottom:16px}
+input:not([type=checkbox],[type=file]),textarea{width:100%;min-height:48px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 13px;-webkit-appearance:none;appearance:none}
+textarea{min-height:84px;resize:vertical;display:block}
+::placeholder{color:var(--mute)}
+.chk{display:flex;align-items:center;gap:10px;font-weight:400;min-height:44px;margin:0}.chk input{width:22px;height:22px;accent-color:var(--red)}
+.rate{display:flex}.rate button{padding:0;width:48px;font-size:29px;color:var(--redtx);line-height:1}
+.err{color:var(--redtx);font-size:15px;margin:0 0 12px}.err:empty{display:none}
+.stack{display:grid;gap:10px;margin-top:18px}
+.maps{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;border-radius:12px}
+.block{margin-top:16px}.block p{white-space:pre-wrap;overflow-wrap:anywhere}.block .lab{font-size:15px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.grid button{padding:0;border-radius:6px;overflow:hidden;aspect-ratio:1;background:var(--seg)}.grid img{width:100%;height:100%;object-fit:cover;display:block}
+#viewer{max-width:none;width:100%;height:100dvh;max-height:none;border-radius:0;background:#17100D;color:#F6EADB;overflow:hidden}
+.vw{height:100%;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 0 env(safe-area-inset-bottom)}
+.strip{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
+.vb{display:flex;justify-content:space-between;padding:0 8px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(92px + env(safe-area-inset-bottom));margin:0 auto;max-width:420px;width:auto;background:var(--ink);color:var(--bg);border:0;border-radius:12px;padding:12px 16px;text-align:center;font-size:15px;inset-block-start:auto}
+#login{min-height:85dvh;display:flex;flex-direction:column;justify-content:center;max-width:380px;margin:0 auto}
+#login h1{font-size:42px}#login>p{color:var(--mute);margin:6px 0 24px}#login .main{width:100%}
+.pick{text-align:center;padding:18px 0 6px}.pick .cap{font-size:42px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p id="boot" class="empty">Loading…</p>
+  <form id="login" hidden>
+    <h1>Our Dates</h1><p>Sign in with the login made for you.</p>
+    <div class="f"><label for="em">Email</label><input id="em" type="email" autocomplete="username" autocapitalize="none" required></div>
+    <div class="f"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required></div>
+    <p class="err" id="lerr" role="alert"></p><button class="main">Sign in</button>
+  </form>
+  <main id="app" hidden>
+    <div class="top"><h1 id="who">Our Dates</h1><button class="icon" id="out" aria-label="Sign out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h11M18 9l3 3-3 3"/></svg></button></div>
+    <div class="seg" id="tabs"><button data-t="want" aria-pressed="true">Want to go</button><button data-t="done" aria-pressed="false">Been on</button></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="bar" id="bar" hidden><div><button class="main" id="add">Add a date</button><button class="alt" id="rand">Pick for us</button></div></div>
+<dialog id="form" aria-labelledby="ftitle"><form class="sheet" novalidate>
+  <div class="top"><h2 id="ftitle" style="flex:1"></h2><button type="button" class="icon" data-close aria-label="Close">✕</button></div>
+  <div class="seg" id="mode"><button type="button" data-m="want">Want to go</button><button type="button" data-m="done">Already went</button></div>
+  <div class="f"><label for="ti">What is it?</label><input id="ti" maxlength="120" placeholder="Mini golf" autocomplete="off"></div>
+  <div class="f"><label for="pl">Place or address</label><input id="pl" maxlength="300" placeholder="Name and city, or an Apple Maps link" autocomplete="off"></div>
+  <div class="f"><label for="no">Notes</label><textarea id="no" maxlength="2000"></textarea></div>
+  <div id="donef">
+    <div class="f"><label for="dt" id="dtl">When did you go?</label><input id="dt" type="date"><input id="mo" type="month" aria-labelledby="dtl"><label class="chk"><input type="checkbox" id="mc">I only know the month</label></div>
+    <fieldset class="f"><legend>Rating</legend><div class="rate" id="rate"></div></fieldset>
+    <div class="f"><label for="me">Memory</label><textarea id="me" maxlength="2000" placeholder="Something to remember about it"></textarea></div>
+    <div class="f"><label for="ph">Photos</label><input id="ph" type="file" accept="image/*" multiple><p class="sub" id="phn"></p></div>
+  </div>
+  <p class="err" id="ferr" role="alert"></p>
+  <div class="stack" style="margin-top:0"><button class="main" id="save">Save</button><button class="alt" id="again" type="button">Save and add another</button></div>
+</form></dialog>
+<dialog id="detail" aria-labelledby="dtitle"><div class="sheet" id="dbody"></div></dialog>
+<dialog id="picker" aria-label="Random date"><div class="sheet" id="pbody"></div></dialog>
+<dialog id="viewer" aria-label="Photos"><div class="vw"><div class="vb"><button id="vdel">Delete photo</button><button data-close>Done</button></div><div class="strip" id="strip"></div></div></dialog>
+<div id="toast" popover="manual" role="status"></div>
+<script src="supabase.js"></script><script src="config.js"></script><script src="app.js"></script>
+</body></html>
