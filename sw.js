@@ -1,5 +1,5 @@
 // Keeps the app itself available; dates and photos are never stored here.
-const C="our-dates-v1",FILES=["./","index.html","app.js","config.js","supabase.js","manifest.json","icon-180.png","icon-512.png"];
+const C="our-dates-v2",FILES=["./","index.html","app.js","config.js","supabase.js","manifest.json","caveat.woff2","icon-180.png","icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)));self.skipWaiting()});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("our-dates-")&&k!==C).map(k=>caches.delete(k)))));self.clients.claim()});
 self.addEventListener("fetch",e=>{

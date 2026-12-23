@@ -7,19 +7,17 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Our Dates">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#F8F2E7" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#241A16" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#CFE6F5">
 <title>Our Dates</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Fraunces:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#F8F2E7,#241A16);--card:light-dark(#FFFDF8,#33261F);--ink:light-dark(#3B2720,#F6EADB);--mute:light-dark(#7A5A48,#C6A994);--line:light-dark(#E6D9C3,#4C3A30);--seg:light-dark(#EADFCB,#3D2D25);--red:light-dark(#A83A2C,#C24B3A);--redtx:light-dark(#A83A2C,#F0907F);--on:#FFF6E9;--grn:#44603F}
+:root{color-scheme:light;--bg:#CFE6F5;--card:#fff;--ink:#17364F;--mute:#47657D;--line:#C3DAE9;--seg:#B5D7EC;--red:#8FC7EC;--redtx:#1F6699;--on:#123049;--grn:#1F5C8C;--tape:repeating-linear-gradient(45deg,#8FC7ECd9 0 6px,#BFE0F4d9 6px 12px)}
+@font-face{font-family:Caveat;src:url(caveat.woff2) format("woff2");font-weight:700;font-display:swap}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 -apple-system,system-ui,sans-serif;overflow-x:clip}
-h1,h2{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0;text-wrap:balance;overflow-wrap:anywhere}
-h1{font-size:33px}h2{font-size:27px}
+h1,h2{font-family:Caveat,cursive;font-weight:700;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:42px}h2{font-size:35px}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;min-height:44px;padding:0 16px;border-radius:12px;touch-action:manipulation}
 button:disabled{opacity:.55}
@@ -46,19 +44,19 @@ p{margin:0}
 .alt{color:var(--ink);border:1px solid var(--line);background:var(--card);font-weight:500;min-height:50px}
 .mon{font-size:18px;font-weight:600;margin:26px 0 14px;font-family:inherit}.mon:first-child{margin-top:0}
 .pols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;padding:0 4px;align-items:start}
-.pol{background:var(--card);border:1px solid var(--line);padding:9px 9px 12px;border-radius:3px;text-align:left;display:block;width:100%;box-shadow:0 2px 5px rgb(60 30 10/.10)}
+.pol{background:var(--card);border:1px solid var(--line);padding:9px 9px 12px;border-radius:3px;text-align:left;display:block;width:100%;box-shadow:0 2px 5px rgb(20 60 95/.18)}
 .pol:nth-child(odd){transform:rotate(-1.3deg)}.pol:nth-child(even){transform:rotate(1.4deg)}
 .pol.big{grid-column:1/-1;transform:rotate(-.8deg)}
 .pic{display:grid;place-items:center;aspect-ratio:1/.86;background:var(--seg);color:var(--mute);overflow:hidden}
 .pol.big .pic{aspect-ratio:16/10}
 .pic img{width:100%;height:100%;object-fit:cover;display:block}
 .pol.nopic .cap{margin-top:2px}
-.cap{font:600 26px/1.05 Caveat,cursive;margin:10px 0 4px;overflow-wrap:anywhere;display:block}
+.cap{font:700 27px/1.05 Caveat,cursive;margin:10px 0 4px;overflow-wrap:anywhere;display:block}
 .meta{display:flex;align-items:center;gap:8px}.meta .sub{flex:1;font-size:14px}
 .hearts{color:var(--redtx);letter-spacing:1px}
 .empty{text-align:center;padding:48px 16px;color:var(--mute)}.empty h2{color:var(--ink);margin-bottom:8px}
 dialog{border:0;padding:0;color:var(--ink);background:var(--bg);width:100%;max-width:620px;max-height:92dvh;margin:auto auto 0;border-radius:22px 22px 0 0;overflow:auto;overscroll-behavior:contain}
-dialog::backdrop{background:rgb(30 15 8/.5)}
+dialog::backdrop{background:rgb(18 48 73/.5)}
 .sheet{padding:16px 16px calc(20px + env(safe-area-inset-bottom))}
 .sheet>.top{margin-bottom:14px}
 label,legend{display:block;font-size:15px;font-weight:600;margin:0 0 6px;padding:0}
@@ -74,7 +72,7 @@ textarea{min-height:84px;resize:vertical;display:block}
 .block{margin-top:16px}.block p{white-space:pre-wrap;overflow-wrap:anywhere}.block .lab{font-size:15px;color:var(--mute)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .grid button{padding:0;border-radius:6px;overflow:hidden;aspect-ratio:1;background:var(--seg)}.grid img{width:100%;height:100%;object-fit:cover;display:block}
-#viewer{max-width:none;width:100%;height:100dvh;max-height:none;border-radius:0;background:#17100D;color:#F6EADB;overflow:hidden}
+#viewer{max-width:none;width:100%;height:100dvh;max-height:none;border-radius:0;background:#0F2536;color:#fff;overflow:hidden}
 .vw{height:100%;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 0 env(safe-area-inset-bottom)}
 .strip{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .strip img{flex:0 0 100%;width:100%;height:100%;object-fit:contain;scroll-snap-align:center}
@@ -83,6 +81,43 @@ textarea{min-height:84px;resize:vertical;display:block}
 #login{min-height:85dvh;display:flex;flex-direction:column;justify-content:center;max-width:380px;margin:0 auto}
 #login h1{font-size:42px}#login>p{color:var(--mute);margin:6px 0 24px}#login .main{width:100%}
 .pick{text-align:center;padding:18px 0 6px}.pick .cap{font-size:42px}
+html{background:#CFE6F5}
+body{min-height:100dvh;background:linear-gradient(#ffffff73 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,#ffffff73 1px,transparent 1px) 0 0/22px 22px,var(--bg)}
+.av.c1,.av.c1:not(.cx){background:#F7C6D4;color:#6B1F38}
+.tape{position:relative}
+.tape::before,.pol::before,.list::before,.sheet::before,#login::before{content:"";position:absolute;z-index:1;width:92px;height:25px;top:-13px;left:50%;margin-left:-46px;transform:rotate(-3deg);background:var(--tape);clip-path:polygon(0 0,3% 20%,0 40%,3% 60%,0 80%,3% 100%,97% 100%,100% 80%,97% 60%,100% 40%,97% 20%,100% 0);pointer-events:none}
+#app>.top{padding-top:4px}#who{padding-left:4px}
+#who::after{content:"";display:block;height:9px;max-width:230px;margin-top:1px;background:no-repeat left/100% 100% url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 230 9' preserveAspectRatio='none'%3E%3Cpath d='M2 5q14-6 28 0t28 0 28 0 28 0 28 0 28 0 28 0 28 0' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E")}
+.seg button[aria-pressed=true]{box-shadow:0 1px 3px rgb(20 60 95/.2)}
+#view{padding-top:8px}
+.list{position:relative;border-radius:4px;padding:20px 14px 12px 46px;box-shadow:0 2px 6px rgb(20 60 95/.18);background:radial-gradient(circle at 17px 22px,var(--bg) 6px,transparent 6.6px) 0 0/100% 44px,linear-gradient(90deg,transparent 35px,#F3B6C6 35px 36.500px,transparent 36.500px),var(--card)}
+.list .row b{font:700 26px/1.1 Caveat,cursive}.row>svg{display:none}
+.mon{display:table;position:relative;font:700 27px/1 Caveat,cursive;padding:8px 18px 9px;background:var(--card);transform:rotate(-1.5deg);margin:34px 0 26px 2px;box-shadow:0 1px 4px rgb(20 60 95/.16);clip-path:polygon(0 0,100% 0,97% 50%,100% 100%,0 100%)}
+.mon:first-child{margin-top:6px}
+.pol{position:relative;border:0;border-radius:2px;padding:10px 10px 13px}
+.pols{gap:30px 16px}
+.pol:nth-child(odd){transform:rotate(-2deg)}.pol:nth-child(even){transform:rotate(1.8deg) translateY(7px)}.pol.big{transform:rotate(-1deg)}
+.pol::before{width:66px;height:22px;margin-left:-33px;top:-11px}
+.pol:nth-child(3n+2)::before{background:radial-gradient(circle,#fff 2px,transparent 2.500px) 0 0/10px 10px,#F7C6D4e0;transform:rotate(5deg);left:32%}
+.pol:nth-child(3n)::before{background:linear-gradient(#ffffff80 50%,transparent 50%) 0 0/8px 8px,linear-gradient(90deg,#ffffff80 50%,transparent 50%) 0 0/8px 8px,#6FB2DF;left:66%}
+.pol.nopic{background:repeating-linear-gradient(#fff 0 25px,#D5E7F3 25px 26px);padding-top:22px}
+.empty{position:relative;background:var(--card);margin:12px 6px;padding:40px 18px;transform:rotate(-1deg);box-shadow:0 2px 6px rgb(20 60 95/.18)}
+#boot.empty,#view>p.empty{background:none;box-shadow:none;transform:none}
+.sheet{position:relative;background:var(--card)}dialog{background:var(--card)}
+.sheet::before{top:0;height:15px;width:120px;margin-left:-60px;transform:none}
+.sheet .seg{background:#DCEDF8}.sheet input:not([type=checkbox]),.sheet textarea{background:#F4FAFE}
+.sheet .grid button{background:#fff;border-radius:2px;padding:5px 5px 14px;box-shadow:0 1px 5px rgb(20 60 95/.25)}.sheet .grid button:nth-child(odd){transform:rotate(-2deg)}.sheet .grid button:nth-child(even){transform:rotate(1.5deg)}.sheet .grid{gap:12px;padding:6px 4px}
+.sheet input[type=file]{width:100%;max-width:100%;font-size:16px;color:var(--mute);background:#F4FAFE;border:1.5px dashed #8FC7EC;border-radius:12px;padding:9px}
+input::file-selector-button{font:inherit;font-weight:600;color:var(--on);background:var(--red);border:0;border-radius:9px;padding:9px 14px;margin-right:10px}
+.bar{background:#fff}
+.icon{color:var(--ink)}
+#login[hidden]{display:none}
+#login{position:relative;min-height:0;display:block;background:var(--card);padding:34px 20px 24px;margin:max(24px,calc(44dvh - 270px)) auto 0;box-shadow:0 3px 10px rgb(20 60 95/.2);transform:rotate(-.8deg)}
+#login h1{font-size:50px}#login>p:not(.err){margin:4px 0 20px}
+#login input{background:#F4FAFE}
+#login .main{display:block;width:auto;min-height:46px;padding:0 34px;margin:4px auto 0}
+.row,.acts button,.bar button{white-space:normal}
+@media(max-width:350px){.wrap{padding-left:12px;padding-right:12px}.list{padding-left:44px}.alt{padding:0 10px}h1{font-size:36px}.cap{font-size:24px}}
 </style>
 </head>
 <body>
@@ -105,7 +140,7 @@ textarea{min-height:84px;resize:vertical;display:block}
   <div class="top"><h2 id="ftitle" style="flex:1"></h2><button type="button" class="icon" data-close aria-label="Close">✕</button></div>
   <div class="seg" id="mode"><button type="button" data-m="want">Want to go</button><button type="button" data-m="done">Already went</button></div>
   <div class="f"><label for="ti">What is it?</label><input id="ti" maxlength="120" placeholder="Mini golf" autocomplete="off"></div>
-  <div class="f"><label for="pl">Place or address</label><input id="pl" maxlength="300" placeholder="Name and city, or an Apple Maps link" autocomplete="off"></div>
+  <div class="f"><label for="pl">Place or address</label><input id="pl" maxlength="300" placeholder="Name and city, or Maps link" autocomplete="off"></div>
   <div class="f"><label for="no">Notes</label><textarea id="no" maxlength="2000"></textarea></div>
   <div id="donef">
     <div class="f"><label for="dt" id="dtl">When did you go?</label><input id="dt" type="date"><input id="mo" type="month" aria-labelledby="dtl"><label class="chk"><input type="checkbox" id="mc">I only know the month</label></div>
