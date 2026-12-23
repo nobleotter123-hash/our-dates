@@ -10,6 +10,7 @@
 <meta name="theme-color" content="#CFE6F5">
 <title>Date</title>
 <link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="leaflet.css">
 <style>
 :root{color-scheme:light;--bg:#CFE6F5;--card:#fff;--ink:#17364F;--mute:#47657D;--line:#C3DAE9;--seg:#B5D7EC;--red:#8FC7EC;--redtx:#1F6699;--on:#123049;--grn:#1F5C8C;--tape:repeating-linear-gradient(45deg,#8FC7ECd9 0 6px,#BFE0F4d9 6px 12px)}
 @font-face{font-family:Caveat;src:url(caveat.woff2) format("woff2");font-weight:700;font-display:swap}
@@ -118,7 +119,33 @@ input::file-selector-button{font:inherit;font-weight:600;color:var(--on);backgro
 #login input{background:#F4FAFE}
 #login .main{display:block;width:auto;min-height:46px;padding:0 34px;margin:4px auto 0}
 .row,.acts button,.bar button{white-space:normal}
-@media(max-width:350px){.wrap{padding-left:12px;padding-right:12px}.list{padding-left:44px}.alt{padding:0 10px}#who h1{font-size:44px}#names{font-size:24px}.cap{font-size:24px}}
+.seg#tabs button{flex:1 1 auto;padding:0 4px;font-size:16px;white-space:nowrap}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:-8px -16px 12px;padding:2px 16px}
+.chips button{flex:none;min-height:44px;padding:0 15px;font-size:15px;background:var(--card);border:1px solid var(--line);border-radius:99px}
+.chips button[aria-pressed=true]{background:var(--redtx);border-color:var(--redtx);color:#fff}
+.chips.wrapc{flex-wrap:wrap;overflow:visible;margin:0;padding:0}
+.sm{min-height:44px;font-size:15px;flex:none}.wide{width:100%}
+.two{display:flex;gap:8px}.two input{flex:1}
+#pinrow{display:flex;align-items:center;gap:10px;margin-top:8px}
+#hits button{display:block;width:100%;text-align:left;font-size:15px;border:1px solid var(--line);background:#F4FAFE;margin-top:8px;padding:9px 13px;overflow-wrap:anywhere}
+h3{font:700 27px/1.1 Caveat,cursive;margin:24px 0 8px}.sheet h3:first-of-type{margin-top:4px}#nst{margin-bottom:10px}
+.tick{position:relative;display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border-radius:4px;padding:14px;margin:0 0 14px;box-shadow:0 2px 6px rgb(20 60 95/.18);border-left:0}
+.tick .n{flex:none;width:78px;text-align:center;font:700 26px/.95 Caveat,cursive;color:var(--redtx);border-right:2px dashed var(--line);padding-right:12px}
+.tick .t{flex:1}.tick b{font:700 26px/1.1 Caveat,cursive;display:block;overflow-wrap:anywhere}
+#view .list{margin-top:26px}#view .list:first-child{margin-top:0}
+#map{height:min(56dvh,520px);border:9px solid #fff;border-radius:3px;box-shadow:0 2px 6px rgb(20 60 95/.2);z-index:0;background:#DCEDF8;font:14px/1.4 -apple-system,system-ui,sans-serif}
+#mapbox .leaflet-control-zoom a{width:44px;height:44px;line-height:44px;color:var(--ink)}
+.pin{display:block;width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#8FC7EC;border:3px solid #fff;box-shadow:0 1px 4px rgb(10 40 70/.5)}.pin.did{background:#EE8FA9}
+.key{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--mute);margin:12px 4px 18px}.key .pin{width:18px;height:18px;border-width:2px}.key .did{margin-left:12px}
+.leaflet-popup-content{margin:12px 14px}.leaflet-popup-content b{font:700 24px/1.1 Caveat,cursive;display:block}.leaflet-popup-content button{color:var(--redtx);padding:0;font-size:15px;font-weight:600}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 14px}
+.nums div{background:var(--card);padding:14px;box-shadow:0 2px 5px rgb(20 60 95/.16);border-radius:2px}.nums div:nth-child(odd){transform:rotate(-1deg)}.nums div:nth-child(even){transform:rotate(1deg)}
+.nums b{font:700 40px/1 Caveat,cursive;display:block}
+.paper{background:var(--card);padding:16px 14px;box-shadow:0 2px 6px rgb(20 60 95/.18);border-radius:3px;margin-top:24px}.paper h2{font-size:30px;margin-bottom:8px}
+.paper .row{border-top:1px solid var(--line)}.paper h2+.row{border-top:0}
+.barrow{display:grid;grid-template-columns:86px 1fr 28px;gap:10px;align-items:center;font-size:15px;margin-top:10px}.barrow i{display:block;height:16px;background:var(--tape);border-radius:2px}
+.rev{display:flex;gap:10px;margin-top:12px}.rev>div{flex:1}
+@media(max-width:350px){#chips{margin-left:-12px;margin-right:-12px;padding:2px 12px}.wrap{padding-left:12px;padding-right:12px}.list{padding-left:44px}.alt{padding:0 10px}#who h1{font-size:44px}#names{font-size:24px}.cap{font-size:24px}}
 </style>
 </head>
 <body>
@@ -131,9 +158,11 @@ input::file-selector-button{font:inherit;font-weight:600;color:var(--on);backgro
     <p class="err" id="lerr" role="alert"></p><button class="main">Sign in</button>
   </form>
   <main id="app" hidden>
-    <div class="top"><div id="who"><h1>Date</h1><p id="names" hidden></p></div><button class="icon" id="out" aria-label="Sign out"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4H6v16h8M10 12h11M18 9l3 3-3 3"/></svg></button></div>
-    <div class="seg" id="tabs"><button data-t="want" aria-pressed="true">Want to go</button><button data-t="done" aria-pressed="false">Been on</button></div>
+    <div class="top"><div id="who"><h1>Date</h1><p id="names" hidden></p></div><button class="icon" id="gear" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button></div>
+    <div class="seg" id="tabs"><button data-t="want" aria-pressed="true">Want to go</button><button data-t="done" aria-pressed="false">Been on</button><button data-t="map" aria-pressed="false">Map</button><button data-t="stats" aria-pressed="false">Stats</button></div>
+    <div class="chips" id="chips" role="group" aria-label="Category" hidden></div>
     <div id="view"></div>
+    <div id="mapbox" hidden><div id="map" role="region" aria-label="Map of your dates"></div><p class="key"><i class="pin"></i>Want to go <i class="pin did"></i>Been on</p><div id="nopin"></div></div>
   </main>
 </div>
 <div class="bar" id="bar" hidden><div><button class="main" id="add">Add a date</button><button class="alt" id="rand">Pick for us</button></div></div>
@@ -141,12 +170,14 @@ input::file-selector-button{font:inherit;font-weight:600;color:var(--on);backgro
   <div class="top"><h2 id="ftitle" style="flex:1"></h2><button type="button" class="icon" data-close aria-label="Close">✕</button></div>
   <div class="seg" id="mode"><button type="button" data-m="want">Want to go</button><button type="button" data-m="done">Already went</button></div>
   <div class="f"><label for="ti">What is it?</label><input id="ti" maxlength="120" placeholder="Mini golf" autocomplete="off"></div>
-  <div class="f"><label for="pl">Place or address</label><input id="pl" maxlength="300" placeholder="Name and city, or Maps link" autocomplete="off"></div>
+  <div class="f"><label for="pl">Place or address</label><input id="pl" maxlength="300" placeholder="Name and city, or Maps link" autocomplete="off"><div id="pinrow"><button type="button" class="alt sm" id="find">Find on map</button><span class="sub" id="pinst" role="status"></span></div><div id="hits"></div></div>
+  <fieldset class="f"><legend>Category</legend><div class="chips wrapc" id="cats"></div></fieldset>
+  <div class="f" id="planf"><label for="pd">Planned for (optional)</label><div class="two"><input id="pd" type="date"><button type="button" class="alt sm" id="pdx">Clear</button></div></div>
   <div class="f"><label for="no">Notes</label><textarea id="no" maxlength="2000"></textarea></div>
   <div id="donef">
     <div class="f"><label for="dt" id="dtl">When did you go?</label><input id="dt" type="date"><input id="mo" type="month" aria-labelledby="dtl"><label class="chk"><input type="checkbox" id="mc">I only know the month</label></div>
-    <fieldset class="f"><legend>Rating</legend><div class="rate" id="rate"></div></fieldset>
-    <div class="f"><label for="me">Memory</label><textarea id="me" maxlength="2000" placeholder="Something to remember about it"></textarea></div>
+    <fieldset class="f"><legend>Your rating</legend><div class="rate" id="rate"></div></fieldset>
+    <div class="f"><label for="me">Your memory</label><textarea id="me" maxlength="2000" placeholder="Something to remember about it"></textarea></div>
     <div class="f"><label for="ph">Photos</label><input id="ph" type="file" accept="image/*" multiple><p class="sub" id="phn"></p></div>
   </div>
   <p class="err" id="ferr" role="alert"></p>
@@ -154,7 +185,18 @@ input::file-selector-button{font:inherit;font-weight:600;color:var(--on);backgro
 </form></dialog>
 <dialog id="detail" aria-labelledby="dtitle"><div class="sheet" id="dbody"></div></dialog>
 <dialog id="picker" aria-label="Random date"><div class="sheet" id="pbody"></div></dialog>
+<dialog id="settings" aria-labelledby="stitle"><div class="sheet">
+  <div class="top"><h2 id="stitle" style="flex:1">Settings</h2><button class="icon" data-close aria-label="Close">✕</button></div>
+  <h3>Notifications</h3><p class="sub" id="nst"></p><button class="alt wide" id="nbtn" hidden></button>
+  <h3>Change password</h3>
+  <form id="pwf"><input type="email" id="pwu" autocomplete="username" hidden>
+    <div class="f"><label for="p0">Current password</label><input id="p0" type="password" autocomplete="current-password" required></div>
+    <div class="f"><label for="p1">New password</label><input id="p1" type="password" autocomplete="new-password" minlength="8" required></div>
+    <div class="f"><label for="p2">New password again</label><input id="p2" type="password" autocomplete="new-password" minlength="8" required></div>
+    <p class="err" id="perr" role="alert"></p><button class="alt wide">Change password</button></form>
+  <h3>Account</h3><button class="alt wide" id="out">Sign out</button>
+</div></dialog>
 <dialog id="viewer" aria-label="Photos"><div class="vw"><div class="vb"><button id="vdel">Delete photo</button><button data-close>Done</button></div><div class="strip" id="strip"></div></div></dialog>
 <div id="toast" popover="manual" role="status"></div>
-<script src="supabase.js"></script><script src="config.js"></script><script src="app.js"></script>
+<script src="leaflet.js"></script><script src="supabase.js"></script><script src="config.js"></script><script src="app.js"></script>
 </body></html>
